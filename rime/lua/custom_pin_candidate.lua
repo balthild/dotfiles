@@ -13,7 +13,7 @@ M.config = {
 	{ "le", "了" },
 	{ "de", "的 地 得" },
 	{ "miao", "喵" },
-	{ "wu", "唔 呜" },
+	{ "wu", "呜 唔" },
 	{ "na", "那" },
 	{ "zan", "咱" },
 }
@@ -26,10 +26,10 @@ function M.init(env)
 
 	env.pins = {}
 	for _, item in ipairs(M.config) do
-		local preedits = M.tokenize(item[1])
+		local codes = M.tokenize(item[1])
 		local texts = M.tokenize(item[2])
 
-		for _, preedit in ipairs(M.expand(preedits)) do
+		for _, preedit in ipairs(M.expand(codes)) do
 			local pin = env.pins[preedit]
 			if pin == nil then
 				pin = { texts = {}, indices = {} }
@@ -112,11 +112,11 @@ end
 --- @param source string
 --- @return string[]
 function M.tokenize(source)
-	local result = {}
+	local tokens = {}
 	for token in source:gmatch("%S+") do
-		table.insert(result, token)
+		table.insert(tokens, token)
 	end
-	return result
+	return tokens
 end
 
 --- @param codes string[]
@@ -137,7 +137,7 @@ function M.expand(codes)
 		end
 
 		-- 完整声母
-		if code:match("^[zcs]h") then
+		if #code > 2 and code:match("^[zcs]h") then
 			table.insert(vectors[i], code:sub(1, 2))
 		end
 	end
