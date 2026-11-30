@@ -9,13 +9,16 @@
 local M = {}
 
 M.config = {
-	{ "wo", "我" },
-	{ "le", "了" },
-	{ "de", "的 地 得" },
-	{ "miao", "喵" },
-	{ "wu", "呜 唔" },
-	{ "na", "那" },
-	{ "zan", "咱" },
+	limit = 100,
+	pins = {
+		{ "wo", "我" },
+		{ "le", "了" },
+		{ "de", "的 地 得" },
+		{ "miao", "喵" },
+		{ "wu", "呜 唔" },
+		{ "na", "那" },
+		{ "zan", "咱" },
+	},
 }
 
 --- @param env Env
@@ -25,7 +28,7 @@ function M.init(env)
 	end
 
 	env.pins = {}
-	for _, item in ipairs(M.config) do
+	for _, item in ipairs(M.config.pins) do
 		local codes = M.tokenize(item[1])
 		local texts = M.tokenize(item[2])
 
@@ -49,12 +52,12 @@ end
 --- @param env Env
 function M.func(input, env)
 	-- 当前输入框的 preedit，未经过 translator/preedit_format 转换
-	-- 输入「nihaoshij」则为 "nihaoshij"，选择了「你好」后变成 "你好shij"
+	-- 输入 ｢nihaoshij｣ 则为 "nihaoshij"，选择 ｢你好｣ 之后变成 "你好shij"
 	local preedit_full = env.engine.context:get_preedit().text
 	-- 非汉字部分的 preedit，如 "shij"
 	local preedit_tail = string.gsub(preedit_full, "[^a-zA-Z]", "")
 
-	-- 只有整个 preedit_tail 都匹配时才重排，其余情况原样输出
+	-- 只有整个 preedit_tail 都匹配时才重排，否则原样输出
 	local pin = env.pins and env.pins[preedit_tail]
 	if pin == nil then
 		for candidate in input:iter() do
@@ -71,7 +74,7 @@ function M.func(input, env)
 		local preedit = candidate.preedit:gsub(" ", "")
 
 		-- 候选项按 preedit 从长到短排列，最长就是完整 tail，因此只要出现一个不匹配的候选项，后面就不会再有匹配的了
-		-- 如果有其他 filter 重排了候选项，这个前提就不再成立，但为了避免不必要地迭代输入流造成开销，此处不处理这种情况
+		-- 如果有其他 filter 重排了候选项，上述前提就不再成立，但为了避免不必要地迭代输入流增加开销，此处不处理这种情况
 		if preedit ~= preedit_tail then
 			table.insert(others, candidate)
 			break
@@ -85,8 +88,8 @@ function M.func(input, env)
 			table.insert(others, candidate)
 		end
 
-		-- 找齐了或尝试超过 100 次就不找了，如果要置顶的候选项不在前 100 就不会被置顶
-		if found == #pin.texts or #others > 100 then
+		-- 找齐了或迭代次数超出限制就不找了，如果要置顶的候选项太靠后就不会被置顶
+		if found == #pin.texts or #others > M.config.limit then
 			break
 		end
 	end

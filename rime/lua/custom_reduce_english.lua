@@ -29,13 +29,14 @@ function M.func(input, env)
 			table.insert(pending, candidate)
 		end
 
-		-- yield pending english words
 		if index >= M.config.index + #pending - 1 then
-			for _, word in ipairs(pending) do
-				yield(word)
-			end
 			break
 		end
+	end
+
+	-- yield pending english words
+	for _, candidate in ipairs(pending) do
+		yield(candidate)
 	end
 
 	-- yield the rest
