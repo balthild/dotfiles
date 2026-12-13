@@ -9,57 +9,65 @@ trigger: always_on
 
 ## Purpose
 
-Comments and internal docs record what the code itself can't show: why a decision was made, what constraints it obeys, and what assumptions it relies on.
+Comments and internal docs record intent that code alone cannot express: why a decision was made, what constraints it respects, and what assumptions it relies on.
 
-Normal docs are user-facing (like `README.md`). Internal docs are for developers and agents (like `AGENTS.md`).
+Normal docs are user-facing (e.g., `README.md`), whereas internal docs are written for developers and agents (e.g., `AGENTS.md`).
 
 ## Comments
 
-Write a comment when:
+### When to write a comment
 
-- The reason isn't obvious from the code: a trade-off, rejected alternative, business rule, or compatibility constraint.
-- The code is surprising: bit tricks, regexes, magic numbers, protocol quirks, or non-idiomatic code written for performance.
-- The code is a workaround: explain the bug or limitation and link to the issue tracking its removal.
-- The code defines a public API: document its contract (purpose, parameters, return value, thrown errors, side effects, thread-safety) in the language's doc-comment format (JSDoc/TSDoc, docstring, etc.).
-- A block is long enough that a reader needs a signpost to navigate it in an editor (e.g. `// MARK: section name`, `# MARK: section name`, `#pragma MARK - section name`). See "MARK sections" below.
+- The reason for the code is not visible in the code itself, such as a trade-off, a rejected alternative, a business rule, or a compatibility constraint.
+- The code is surprising, such as bit tricks, regular expressions, magic numbers, protocol quirks, or performance-motivated non-idiomatic code.
+- The code is a workaround. Explain the underlying bug or limitation and link to the issue tracking its removal.
+- The code defines a public API. Document its contract (purpose, parameters, return value, thrown errors, side effects, and thread-safety) using the language's doc-comment format (JSDoc/TSDoc, docstring, doc comment).
+- A block is long enough to need navigation signposts in an editor (e.g., `// MARK: section name`, `# MARK: section name`, or `#pragma MARK - section name`). See [MARK sections](#mark-sections) below.
 
-Skip comments when:
+### When not to write a comment
 
-- The code already says it. Don't narrate control flow or restate a line in prose.
-- A clearer name, type, or test would do the job. Rename instead.
-- It belongs in git history: no changelogs, author tags, or dates.
-- It's dead code. Delete commented-out lines instead of keeping them "just in case".
-- It's a trivial design decision (specific look & feel or product behavior). If it needs to be written down, state the purpose of the whole module once at the natural place in modular, single-responsibility code, rather than annotating individual fragments.
+- The code already says it. Do not narrate control flow or restate a statement in prose.
+- A name, type, or test can express the same thing. Prefer renaming or encoding the intent in code.
+- The information belongs in version history. Do not add changelog entries, author tags, or dates.
+- The code is dead. Delete commented-out code rather than keeping it "just in case".
+- The detail is a trivial product design decision, such as a specific look and feel or a specific product behavior. When such behavior needs documentation, state the purpose of the module once at the natural place in modular, single-responsibility code instead of annotating individual fragments.
+
+### Formatting and tags
+
+- Place line comments on their own line above the code they describe, never trailing a statement. Short annotations on data or configuration entries are the only exception.
+- Match the surrounding file's language for prose comments. Keep identifiers, paths, and error messages in the language they appear in the code.
+- Mark unfinished work with a scannable tag (`TODO:`, `FIXME:`, `NOTE:`, `HACK:`) and a reason. Prefer a tracking reference over a bare tag.
+
+### MARK sections
+
+Group code by responsibility, never by length. Do not split or merge sections just to make them shorter or longer.
+
+- Keep each section cohesive, with contents that are logically related or share a purpose.
+- A single function may warrant its own section. If it shares no purpose with neighboring sections, do not merge it into one just because it is short. Mixing unrelated code undermines the section boundary.
+- Do not split a single responsibility across sections to balance section sizes.
 
 ## Internal docs
 
-Write an internal doc when:
+### When to write an internal doc
 
-- An engineering or architectural decision needs to be recorded as a lasting constraint.
-- The code interacts with external systems (hardware, OS, third-party services, etc.) whose behavior must be understood to work on the code.
-- Something qualifies for a comment above, but needs more detail than a short comment can hold.
+- An engineering or architectural design decision needs to be recorded as a systematic constraint.
+- The code interacts with external conditions (such as hardware, the operating system, or external services) whose mechanisms or behavior are required to understand the code.
+- A comment is warranted for the reasons above, but the explanation is too detailed to fit in a short comment.
 
-Don't put developer-specific machine or environment details in internal docs. Those belong in memory. The only exception is when a personal setup represents a general class of environment the project cares about. In that case, strip personal details and record it as project-level knowledge.
+### When not to write an internal doc
+
+Do not document knowledge specific to this developer's computer or personal environment. Store that in memory instead. If a personal setup represents a class of situation relevant to the project, strip personal details and record it as project-level knowledge.
 
 ## Style
 
-- Use a few short, plain sentences instead of a long paragraph. Write to transfer information cleanly, not to impress an English teacher.
-- Avoid joining sentences with `;` unless splitting them would lose the intended meaning.
-- Put line comments on their own line above the code, never trailing a statement (short annotations on data or config entries are fine).
-- Match the surrounding file's language for prose, but keep identifiers, paths, and error messages as they appear in code.
-- Mark unfinished work with `TODO:`, `FIXME:`, `NOTE:`, or `HACK:` and a reason. Link a tracking issue when possible instead of leaving a bare tag.
-
-## MARK sections
-
-Group code by responsibility, never by length. Don't split or merge sections just to make them shorter or longer.
-
-- Keep each section cohesive, with logically related code.
-- A single function can have its own section. If it doesn't belong with its neighbors, don't merge it in just because it's short. Merging mixes unrelated code and defeats the signpost.
-- Don't split one responsibility across sections to balance their sizes.
+- Use established technical and domain terminology. Precision is essential for clarity and takes priority over everyday wording.
+- Write in a natural, utilitarian engineering style with direct, concise sentences. Prefer plain transitions over academic phrasing. Cut filler, hedging, and redundant clauses to convey information efficiently rather than dumbing down vocabulary.
+- Strongly avoid joining sentences with `;`. Use a semicolon only when keeping the sentences separate cannot express the intended meaning.
+- Avoid em-dashes. They add unwanted structural weight.
 
 ## Maintenance
 
-- Update or delete comments and docs in the same change that makes them inaccurate. Stale text misleads worse than missing text.
-- Keep public doc comments in sync with the signature, and remove them if a symbol is no longer public.
-- Treat comment accuracy as part of code review, on the same level as the code itself.
-- When adding to existing docs, put new content in the right section instead of appending it to the bottom. Blindly appending mixes unrelated topics and scatters related knowledge.
+- Do not swap a word for a synonym unless the replacement conveys the meaning more precisely. Word substitution alone does not reduce structural verbosity.
+- Update or delete comments and docs in the same change that invalidates them. Stale text misleads more than missing text.
+- Keep public doc comments in sync with the signature.
+- Treat comment accuracy as a code-review concern alongside the code itself.
+- Place new content in the conceptually appropriate section instead of blindly appending it to the end of a file. Appending blindly mixes unrelated topics together and scatters related knowledge across the document.

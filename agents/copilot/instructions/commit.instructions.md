@@ -7,9 +7,11 @@ applyTo: "**"
 trigger: always_on
 ---
 
-Check the git log before committing. If the repo already has commits, match their style. Otherwise, follow these rules:
+Inspect the existing commit messages before creating a new commit. When writing commit messages, if the project has existing commit messages, follow the existing style. Otherwise, use the style described below.
+
+## Commit Style for New Projects
 
 - Use Conventional Commits.
-- Lowercase the first word after the prefix (e.g. `feat: support something`), unless it's a proper noun (e.g. GitHub, OAuth).
-- Keep the message as short as possible: a concise, high-level summary of the change.
-- Single line only. No commit body.
+- Lowercase the first word after the prefix (e.g., `feat: support something`), unless it is a proper noun (e.g., GitHub, OAuth).
+- Keep messages as short as possible with a concise, high-level summary of the change.
+- Write a single-line message with no commit body.
