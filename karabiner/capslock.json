@@ -70,7 +70,7 @@
 			]
 		},
 		{
-			"description": "CapsLock: Send Ctrl-Option-Space",
+			"description": "CapsLock: Send Ctrl-Shift-Space",
 			"manipulators": [
 				{
 					"type": "basic",
@@ -83,7 +83,7 @@
 					"to": [
 						{
 							"key_code": "spacebar",
-							"modifiers": ["left_control", "left_option"]
+							"modifiers": ["left_control", "left_shift"]
 						}
 					]
 				}

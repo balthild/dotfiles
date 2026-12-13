@@ -38,6 +38,7 @@
     yt-dlp
     ffmpeg-full
     wget
+		gnupg
     mitmproxy
 
     # Dev (language-specific)

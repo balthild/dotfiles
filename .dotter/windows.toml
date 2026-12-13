@@ -4,7 +4,7 @@ depends = [ #
 	"shell",
 	"helix",
 	"rime",
-	"copilot",
+	"agents",
 	"wsl",
 	"shim",
 	"flow",

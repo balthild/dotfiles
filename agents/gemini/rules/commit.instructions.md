@@ -1,0 +1,1 @@
+../../copilot/instructions/commit.instructions.md

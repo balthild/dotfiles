@@ -13,8 +13,9 @@ default_target_type = "symbolic"
 [helix.files]
 "helix" = "~/.config/helix/"
 
-[copilot.files]
-"copilot" = "~/.copilot"
+[agents.files]
+"agents/copilot" = "~/.copilot"
+"agents/gemini" = "~/.gemini/config"
 
 [misc.files]
 "misc/fastfetch.jsonc" = "~/.config/fastfetch/config.jsonc"

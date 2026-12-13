@@ -3,7 +3,7 @@
 		"PreToolUse": [
 			{
 				"type": "command",
-				"command": "perl ~/.dotfiles/copilot/hooks/fish-shell.pl",
+				"command": "perl ~/.dotfiles/agents/copilot/hooks/fish-shell.pl",
 				"timeout": 5
 			}
 		]

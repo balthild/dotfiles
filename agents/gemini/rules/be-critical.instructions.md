@@ -1,0 +1,1 @@
+../../copilot/instructions/be-critical.instructions.md

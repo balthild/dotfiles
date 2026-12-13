@@ -1,0 +1,1 @@
+../../copilot/instructions/python.instructions.md
