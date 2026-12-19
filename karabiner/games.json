@@ -2,7 +2,7 @@
 	"title": "Dotfiles - Games",
 	"rules": [
 		{
-			"description": "Games: Map Mouse Side Buttons to G/T in NTE",
+			"description": "Games: Map Mouse Buttons in NTE",
 			"manipulators": [
 				{
 					"type": "basic",
@@ -34,6 +34,62 @@
 							"type": "frontmost_application_if",
 							"bundle_identifiers": [
 								"^com\\.pwrd\\.yh\\.ios$"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"description": "Games: Map Mouse Buttons in SilverPalace",
+			"manipulators": [
+				{
+					"type": "basic",
+					"from": {
+						"pointing_button": "button4"
+					},
+					"to": [
+						{ "key_code": "g" }
+					],
+					"conditions": [
+						{
+							"type": "frontmost_application_if",
+							"bundle_identifiers": [
+								"^org\\.finewine\\.program\\.SilverPalaceClient"
+							]
+						}
+					]
+				},
+				{
+					"type": "basic",
+					"from": {
+						"pointing_button": "button5"
+					},
+					"to": [
+						{ "pointing_button": "button2" }
+					],
+					"conditions": [
+						{
+							"type": "frontmost_application_if",
+							"bundle_identifiers": [
+								"^org\\.finewine\\.program\\.SilverPalaceClient"
+							]
+						}
+					]
+				},
+				{
+					"type": "basic",
+					"from": {
+						"pointing_button": "button2"
+					},
+					"to": [
+						{ "key_code": "left_shift" }
+					],
+					"conditions": [
+						{
+							"type": "frontmost_application_if",
+							"bundle_identifiers": [
+								"^org\\.finewine\\.program\\.SilverPalaceClient"
 							]
 						}
 					]
