@@ -1,5 +1,10 @@
+# Unload direnv state inherited from parent shell
+if status is-interactive && set -q DIRENV_DIFF && command -q direnv
+  sh -c 'cd / && direnv export fish' 2>/dev/null | source
+end
+
 if test -x /run/current-system/sw/bin/nix
-  # Nix have their environment variables set for zsh
+  # Nix has its environment variables set for zsh
   for line in (sudo -u $USER -i zsh -c 'env' | grep -v -E '^(SUDO_.*|_|PWD|OLDPWD|SHLVL)=')
     set item (string split -m 1 '=' $line)
     set -gx $item[1] $item[2]
